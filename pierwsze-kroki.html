@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b28">
+<meta name="description" content="Najpierw poznaj aplikację na przykładzie. Do podłączenia szkolnego serwera zaproś administratora.">
+<title>Pierwsze uruchomienie · Opiekun serwera AI – KPO 2026</title>
+<link rel="icon" type="image/png" href="assets/Opiekun.png">
+<link rel="stylesheet" href="assets/styl.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header><div class="wrap nav"><a class="brand" href="index.html#main"><span class="mark" aria-hidden="true">✓</span><span>Opiekun serwera AI – KPO 2026<small>Centrum pomocy · Windows 11</small></span></a><nav aria-label="Menu główne"><a href="index.html#funkcje">Funkcje</a><a href="index.html#instrukcje">Instrukcje</a><a href="index.html#pomoc">Pomoc</a><a href="index.html#pobierz">Microsoft Store</a></nav></div></header>
+<main id="main">
+<div class="dochead"><div class="wrap"><a class="crumb" href="index.html#instrukcje">← Centrum pomocy</a><h1>Pierwsze uruchomienie</h1><p class="lead">Najpierw poznaj aplikację na przykładzie. Do podłączenia szkolnego serwera zaproś administratora.</p></div></div>
+<div class="wrap read"><article class="copy">
+<h2>Instalacja na komputerze nauczyciela</h2>
+<p class="note">Przed premierą sklepowa wersja aplikacji jest niedostępna. Po publikacji znajdziesz ją przez <a href="index.html#pobierz">stronę pobierania</a>.</p>
+<ol><li>Zaloguj się na konto Windows, z którego będziesz korzystać w pracowni. W Microsoft Store sprawdź nazwę <strong>Opiekun serwera AI – KPO 2026</strong> i nazwę wydawcy <strong>Rafal Glowinski</strong>. Wybierz instalację. Wersja sklepowa nie wymaga wgrywania certyfikatu testowego.</li>
+<li>Uruchom Opiekuna z menu Start. Przy pierwszym otwarciu aplikacja może rozpocząć szukanie serwera w sieci. Poczekaj na zakończenie wyszukiwania. Jeśli chcesz uczyć się poza pracownią, możesz zacząć bez dostępu do serwera.</li></ol>
+<h2 id="demo">Poznaj DEMO w dwie minuty</h2>
+<ol><li>Wybierz <strong>Tryb DEMO</strong>. U góry powinno być widoczne oznaczenie danych syntetycznych. Nie wpisuj żadnych haseł.</li>
+<li>Otwórz <strong>Diagnostyka serwera</strong>. Wybierz przykład i naciśnij <strong>Analizuj przykład</strong>. Wybierz <strong>Szczegóły i dowody</strong>, żeby przeczytać wyjaśnienie.</li>
+<li>Wróć do <strong>Pulpitu głównego</strong>. W sekcji <strong>Raporty i narzędzia</strong> wybierz <strong>Eksportuj raport DEMO</strong>. Ustaw nazwę i format, sprawdź folder w oknie i wybierz <strong>Zapisz raport</strong>.</li></ol>
+<p>Wyniki pokazują wymyśloną sytuację. Kafelki oznaczone „W przygotowaniu” nie uruchamiają czynności na serwerze. <a href="index.html#ekrany">Zobacz ekrany DEMO</a>.</p>
+<h2 id="lan">Przypisz szkolny serwer</h2>
+<ol><li>Połącz komputer z siecią pracowni. Wróć do kreatora przez <strong>Przypisz serwer</strong>. Jeśli potrzeba, wybierz <strong>Znajdź serwer</strong>.</li>
+<li>Sprawdź z administratorem, czy znaleziony adres należy do tej pracowni. Jeśli wyników jest kilka, wybierz właściwy. Jeśli wyszukiwanie się nie powiedzie, wybierz <strong>Wpisz adres ręcznie</strong>. Wpisz nazwę lub lokalny adres IP bez protokołu i numeru portu. Wybierz <strong>Sprawdź serwer</strong>.</li>
+<li>Administrator sprawdza tożsamość serwera i wpisuje swoje dane bezpośrednio w kreatorze. <strong>Przypisz ten serwer</strong> rozpoczyna konfigurację dostępu, w tym konta technicznego i komponentu serwera. Poczekaj na potwierdzenie przypisania i pulpit. Przy ostrzeżeniu o kluczu lub certyfikacie przerwij i wyjaśnij je z administratorem.</li>
+<li>Na pulpicie sprawdź oznaczenie rzeczywistego połączenia, stan <strong>Online</strong> i listę maszyn. Przy kolejnych uruchomieniach używaj tego samego konta Windows. Przypisanie nie oznacza jeszcze gotowości do aktualizacji.</li></ol>
+<h2 id="wymagania">Wymagania i ograniczenia 1.0</h2>
+<ul><li>Windows 11 x64, interfejs po polsku, jeden komputer i jeden przypisany serwer Proxmox VE 9 w szkolnej sieci LAN. Administrator zapewnia poprawną tożsamość serwera oraz dostęp do panelu HTTPS i SSH.</li>
+<li>Do konserwacji potrzebne są uprawnienia, dostępny magazyn kopii, odpowiednia ilość miejsca, komplet aktualnych kopii, ważna próba odtworzenia oraz obsługiwany UPS z monitoringiem NUT. Serwer potrzebuje dostępu do skonfigurowanych repozytoriów pakietów.</li>
+<li>Standardowa próba dotyczy maszyn Linux QEMU, magazynu SMB na komputerze nauczyciela i lokalnych dysków ZFS na serwerze. <a href="odtwarzanie.html#zakres">Sprawdź szczegółowy zakres</a> przed rozpoczęciem.</li>
+<li>Próba wymaga udziału administratora i dwóch konsol. Automatyczne odtwarzanie w aplikacji, naprawy, zarządzanie kontami oraz asystent AI nie są dostępne w 1.0. Opiekun nie potwierdza działania usług wewnątrz maszyn.</li></ul>
+<h2 id="wsparcie">Jak uzyskać pomoc?</h2>
+<p>W sprawach uprawnień lub połączenia zacznij od szkolnego administratora. Wydawca, Rafał Głowiński, przyjmuje pytania o aplikację i prywatność pod adresem <a href="mailto:opiekunaikpo2026@gmail.com">opiekunaikpo2026@gmail.com</a>. Podaj wersję, nazwę ekranu i krótki opis. Nie załączaj danych szkoły, haseł, kluczy ani archiwów. <a href="prywatnosc.html#poczta">Jak obsługujemy wiadomości?</a></p>
+<h2>Zmiana komputera lub usunięcie programu</h2>
+<p>Przed zmianą konta, przejściem z wersji testowej lub usunięciem aplikacji skonsultuj z administratorem zachowanie kluczy i zakończenie bieżących zadań. Wydanie z Microsoft Store ma osobny profil względem wersji testowej. Nie zakładaj, że przypisanie przeniesie się automatycznie. Aby usunąć aplikację, otwórz w Windows <strong>Ustawienia → Aplikacje → Zainstalowane aplikacje</strong> i wybierz odinstalowanie. Magazyn, kopie, konta, uprawnienia i ustawienia serwera wymagają osobnego przeglądu przez administratora.</p>
+<p><a href="kopie.html">Dalej · Przygotuj kopie bezpieczeństwa →</a></p>
+</article><aside class="docnav panel" aria-label="Centrum pomocy"><strong>Opiekun · Wersja 1.0</strong>
+<span aria-current="page">Pierwsze uruchomienie</span>
+<a href="kopie.html">Kopie bezpieczeństwa</a>
+<a href="odtwarzanie.html">Próba odtworzenia</a>
+<a href="aktualizacja.html">Aktualizacja i restart</a>
+<a href="prywatnosc.html">Polityka prywatności</a>
+<a href="index.html#pomoc">Najczęstsze pytania</a></aside></div>
+</main>
+<footer><div class="wrap foot"><div><p>© 2026 Rafał Głowiński · Opiekun serwera AI – KPO 2026</p><p><a href="index.html#instrukcje">Instrukcje</a> · <a href="index.html#pomoc">Pomoc</a> · <a href="prywatnosc.html">Polityka prywatności</a></p><p>Wydawca, pomoc i prywatność · <a href="mailto:opiekunaikpo2026@gmail.com">opiekunaikpo2026@gmail.com</a></p></div><p>Niezależny projekt edukacyjny. Proxmox® jest znakiem towarowym Proxmox Server Solutions GmbH. Projekt nie jest powiązany z producentem platformy.</p></div></footer>
+</body></html>

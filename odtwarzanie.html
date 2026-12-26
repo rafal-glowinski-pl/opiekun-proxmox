@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b28">
+<meta name="description" content="Razem z administratorem potwierdź, że da się odczytać konfigurację i uruchomić odizolowane kopie maszyn. Użyj ważnego raportu, jeśli już go masz.">
+<title>Próba odtworzenia · Opiekun serwera AI – KPO 2026</title>
+<link rel="icon" type="image/png" href="assets/Opiekun.png">
+<link rel="stylesheet" href="assets/styl.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header><div class="wrap nav"><a class="brand" href="index.html#main"><span class="mark" aria-hidden="true">✓</span><span>Opiekun serwera AI – KPO 2026<small>Centrum pomocy · Windows 11</small></span></a><nav aria-label="Menu główne"><a href="index.html#funkcje">Funkcje</a><a href="index.html#instrukcje">Instrukcje</a><a href="index.html#pomoc">Pomoc</a><a href="index.html#pobierz">Microsoft Store</a></nav></div></header>
+<main id="main">
+<div class="dochead"><div class="wrap"><a class="crumb" href="index.html#instrukcje">← Centrum pomocy</a><h1>Próba odtworzenia</h1><p class="lead">Razem z administratorem potwierdź, że da się odczytać konfigurację i uruchomić odizolowane kopie maszyn. Użyj ważnego raportu, jeśli już go masz.</p></div></div>
+<div class="wrap read"><article class="copy">
+<h2>Czy trzeba wykonać próbę?</h2>
+<p>W <strong>Aktualizacjach</strong> wybierz <strong>Przygotuj aktualizację</strong>. Jeśli kreator uznaje ważny raport dla aktualnego zakresu, zakończ na tym kroku. Jeśli masz raport, ale aplikacja jeszcze go nie widzi, przejdź do <a href="#raport">importu wyniku</a>. Gdy brakuje kopii, <a href="kopie.html">najpierw uzupełnij kopie</a>.</p>
+<h2 id="zakres">Kiedy skorzystać z instrukcji</h2>
+<p>Ta procedura dotyczy jednej pracowni z serwerem Proxmox VE 9, magazynem <code>Opiekun_Backup</code> na komputerze nauczyciela, jednym plikiem konfiguracji CMS w zestawie i pamięcią <code>local-zfs</code> na <code>rpool/data</code> z alokacją sparse. Maszyny Linux QEMU muszą mieć QEMU Guest Agent, Python 3 oraz dane udziału Samba lub model GGUF. Administrator ustala, które maszyny obsługują pliki. Dla innego układu, klastra lub kontenerów potrzebna jest osobna procedura.</p>
+<p class="note">Do wykonania próby potrzebny jest zatwierdzony folder „Odtworzenie” z jednej wersji wydania. Zawiera START.txt, 1-WINDOWS.txt i 2-PVE.sh. Przed premierą publiczny zestaw nie jest dostępny. Bez pełnego, zweryfikowanego zestawu zatrzymaj się na instrukcji.</p>
+<h2>1. Przygotuj czas i dostęp</h2>
+<p>Zarezerwuj kilka godzin po zajęciach. Zapewnij ciągłe zasilanie i połączenie komputera. Sprawdź z administratorem wolne miejsce, pamięć i stan maszyn. Uzgodnij zgodę na próbę i odłóż inne prace. Przygotuj zaszyfrowany klucz PEM i jego hasło.</p>
+<h2>2. Odzyskaj konfigurację w pamięci</h2>
+<ol><li>Przeczytaj <strong>START.txt</strong>. Otwórz <strong>1-WINDOWS.txt</strong> w Notatniku i skopiuj całość klawiszami Ctrl+A, Ctrl+C. W menu Start znajdź <strong>Windows PowerShell</strong> w wersji 64-bitowej, bez dopisku x86. Administrator uruchamia go jako administrator i wkleja cały zatwierdzony blok.</li>
+<li>W razie pytania wybierz <strong>2-PVE.sh</strong> z tego samego zestawu i metadane odpowiadające badanym kopiom. Wybierz właściwy PEM. Wpisz tylko hasło klucza odzyskiwania, wyłącznie w PowerShell.</li>
+<li>Zaczekaj na <code>KONFIGURACJA_HOSTA=PASS</code>. Wynik potwierdza odzyskanie i sprawdzenie plików konfiguracji w pamięci. Pełnej odbudowy fizycznego serwera ta próba nie obejmuje.</li>
+<li>Zapisz wygenerowany blok PVE w nowym pliku do użytku lokalnego lub użyj schowka. Poczekaj na <code>BLOK_PVE=GOTOWY</code>. Zostaw okno otwarte.</li></ol>
+<h2>3. Odzyskaj maszyny pojedynczo</h2>
+<ol><li>Administrator wybiera właściwy węzeł w panelu Proxmox VE i otwiera <strong>Shell</strong>. Wkleja jeden raz cały wygenerowany blok powiązany z badaną próbą. Nigdy nie wklejaj samego szablonu 2-PVE.sh.</li>
+<li>Porównaj węzeł, numery i stany oryginalnych maszyn. Podaj zgodnie z pytaniem numery maszyn Samba, rozdzielone spacjami. Wpisz <code>BRAK</code> tylko wtedy, gdy wszystkie badane maszyny zawierają modele GGUF. Poczekaj na kontrole zasobów i archiwów.</li>
+<li>Przepisuj dokładnie odpowiedzi wskazane na ekranie. <code>ODTWORZ</code> z numerem oryginału pozwala zaimportować kopię pod innym numerem. <code>START</code> dotyczy wyłącznie numeru odizolowanej kopii z wyłączonym autostartem i bez kart sieciowych.</li>
+<li>Po wyniku <strong>ROZRUCH I DANE</strong> z liczbą odczytanych bajtów sprawdź numer kopii. Dopiero wtedy <code>USUN</code> z numerem tymczasowym pozwala na jej wyłączenie i sprzątanie. Poczekaj na potwierdzenie, że zasoby testowe usunięto i oryginały pozostały bez zmian. Powtórz dla kolejnej maszyny wskazanej przez procedurę.</li>
+<li>Po zaliczeniu wszystkich maszyn i sprzątaniu wybierz <code>RAPORT</code>. Poczekaj na potwierdzenie zapisu plików JSON i MD. Zachowaj oba bez zmian w głównym folderze udziału.</li></ol>
+<h2 id="raport">4. Wskaż wynik w Opiekunie</h2>
+<p>W kreatorze przygotowania aktualizacji wybierz <strong>Wskaż raport odtworzenia</strong>. Otwórz JSON o tej samej nazwie podstawowej co oryginalny raport MD. Nie wybieraj metadanych kopii. Sprawdź zakres i dostępne miejsce w rzeczywistej lokalizacji odtwarzania. Potwierdź wyłącznie spełnione warunki. Po decyzji o nadaniu praw wybierz <strong>Potwierdź przygotowanie</strong>. Kwalifikacja może potrwać kilkanaście minut. Przy kolejnych pracach Opiekun sam oceni ważność raportu.</p>
+<h2>Jeżeli próba się zatrzyma</h2>
+<ul><li>Pusty Enter ponawia pytanie. Odpowiedź <code>NIE</code> przerywa dalsze czynności. Jeśli import już nastąpił, administrator musi sprawdzić, czy pozostała kopia tymczasowa.</li>
+<li>Przy <code>OPEN</code> zachowaj otwarte okno i izolację kopii. Jeśli usługa jeszcze startuje, <code>SPRAWDZ</code> ponowi odczyt bez ponownego importu. Usunięcie kopii przy OPEN kończy próbę bez zaliczenia.</li>
+<li>Przy <code>STOP</code>, utracie połączenia, braku miejsca lub niezgodności przerwij działania. Nie wklejaj ponownie bloku i niczego nie usuwaj ręcznie. Administrator porównuje zadanie, numer, nazwę, stan, izolację i identyfikatory dysków. Zachowaj lokalnie wyniki i ewentualny pojedynczy raport. Nie uzupełniaj raportów ręcznie.</li></ul>
+<p><a href="aktualizacja.html">Dalej · Plan i aktualizacja →</a></p>
+</article><aside class="docnav panel" aria-label="Centrum pomocy"><strong>Opiekun · Wersja 1.0</strong>
+<a href="pierwsze-kroki.html">Pierwsze uruchomienie</a>
+<a href="kopie.html">Kopie bezpieczeństwa</a>
+<span aria-current="page">Próba odtworzenia</span>
+<a href="aktualizacja.html">Aktualizacja i restart</a>
+<a href="prywatnosc.html">Polityka prywatności</a>
+<a href="index.html#pomoc">Najczęstsze pytania</a></aside></div>
+</main>
+<footer><div class="wrap foot"><div><p>© 2026 Rafał Głowiński · Opiekun serwera AI – KPO 2026</p><p><a href="index.html#instrukcje">Instrukcje</a> · <a href="index.html#pomoc">Pomoc</a> · <a href="prywatnosc.html">Polityka prywatności</a></p><p>Wydawca, pomoc i prywatność · <a href="mailto:opiekunaikpo2026@gmail.com">opiekunaikpo2026@gmail.com</a></p></div><p>Niezależny projekt edukacyjny. Proxmox® jest znakiem towarowym Proxmox Server Solutions GmbH. Projekt nie jest powiązany z producentem platformy.</p></div></footer>
+</body></html>
